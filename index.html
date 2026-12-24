@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MANGO · Studio Notes — propuesta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#171717;font-family:Arial,sans-serif}header{height:104px;padding:20px 4%;border-bottom:1px solid #e7e7e7;display:flex;align-items:center;justify-content:space-between}.logo{font:58px Didot,'Times New Roman',serif;letter-spacing:-3px}nav{font-size:12px;letter-spacing:1px;display:flex;gap:28px}.right{font-size:12px}.crumb{margin:26px 4%;font-size:12px;color:#777}.product{display:grid;grid-template-columns:1.6fr 1fr;gap:5%;margin:0 5% 5%}.gallery{display:grid;grid-template-columns:.68fr 1fr;gap:16px;align-items:stretch}.gallery img{width:100%;height:100%;object-fit:cover}.gallery img:first-child{object-position:center}aside{padding:35px 20px}.eyebrow{letter-spacing:3px;font-size:11px;color:#777}h1{font:clamp(32px,4vw,58px)/1.1 Didot,'Times New Roman',serif;font-weight:400;margin:25px 0}h2{font-weight:400;font-size:19px}p{font-size:14px;color:#666;line-height:1.7}.swatch{display:inline-block;width:16px;height:16px;border:1px solid #ccc;border-radius:50%;background:#f6f5f0;vertical-align:middle;margin-right:10px}button{font:13px Arial;padding:17px 22px;cursor:pointer;border:1px solid #222;background:white}.process{width:100%;margin-top:30px;background:#171717;color:white}.film{position:fixed;inset:0;z-index:10;background:#111;display:grid;place-items:center;transition:opacity .5s}.film.hidden{opacity:0;pointer-events:none}.film video{width:100%;height:100%;max-height:100vh;object-fit:contain}.close{position:absolute;right:20px;top:20px;background:#ffffffdf;border:0;padding:10px 16px}.film-controls{position:absolute;bottom:22px;right:22px;display:flex;gap:8px}.film-controls button{background:#ffffffdf;border:0}.note{font-size:11px;color:#888;margin:40px 5%}
+@media(max-width:760px){header{height:80px}.logo{font-size:42px}nav{display:none}.product{grid-template-columns:1fr}.gallery{gap:8px}aside{padding:20px 0}.right{font-size:10px}h1 br{display:none}.crumb{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.film{transition:none}}
+</style></head><body>
+<header><nav><span>MUJER</span><span>HOMBRE</span><span>TEEN</span></nav><div class="logo">MANGO</div><div class="right">Colección · Studio Notes</div></header>
+<div class="crumb">Mujer / Colección / Conjuntos</div>
+<main class="product"><div class="gallery"><img src="detalle.jpg" alt="Detalle del bordado y del top"><img src="look.jpg" alt="Look final de frente, conjunto blanco con bordado floral"></div><aside><div class="eyebrow">THE QUIET EDIT</div><h1>La calma,<br>en detalle.</h1><h2>Conjunto con bordado floral</h2><p>Top de tirantes y short</p><p><span class="swatch"></span>Blanco</p><p>Una silueta ligera. Un gesto natural.</p><button class="process" id="replay">Ver el proceso · 10 segundos</button></aside></main>
+<p class="note">Propuesta visual de aplicación web. Animación fotográfica a partir de imágenes BASE y retoques finales.</p>
+<div class="film" id="film"><video id="video" autoplay muted playsinline preload="metadata" poster="poster.jpg"><source src="mango_10s_master.mp4" type="video/mp4"></video><button class="close" id="close">Ver colección ×</button><div class="film-controls"><button id="sound">Activar sonido</button><button id="pause">Pausar</button></div></div>
+<script>
+const v=document.getElementById('video'),f=document.getElementById('film'),sound=document.getElementById('sound'),pause=document.getElementById('pause');
+function finish(){v.pause();f.classList.add('hidden')}
+v.addEventListener('ended',finish);document.getElementById('close').onclick=finish;
+document.getElementById('replay').onclick=()=>{f.classList.remove('hidden');v.currentTime=0;v.play();pause.textContent='Pausar'};
+sound.onclick=()=>{v.muted=!v.muted;sound.textContent=v.muted?'Activar sonido':'Silenciar'};
+pause.onclick=()=>{if(v.paused){v.play();pause.textContent='Pausar'}else{v.pause();pause.textContent='Reproducir'}};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();
+</script></body></html>
